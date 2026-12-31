@@ -15,7 +15,7 @@
 <link rel="icon" href="{{ "img/icon-16.png" | relURL }}" type="image/png" sizes="16x16" />
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" />
 
-<meta property="og:type" content="{{ if .IsHome }}profile{{ else }}article{{ end }}" />
+<meta property="og:type" content="{{ if .IsHome }}profile{{ else }}website{{ end }}" />
 <meta property="og:title" content="{{ $title }}" />
 <meta property="og:description" content="{{ $desc }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
@@ -32,7 +32,8 @@
 <script type="application/ld+json">
 {{- $sameAs := slice
   (printf "https://orcid.org/%s" $id.orcid)
-  (printf "https://github.com/%s" $id.github) -}}
+  (printf "https://github.com/%s" $id.github)
+  $id.scholar -}}
 {{- dict
   "@context" "https://schema.org"
   "@type" "Person"
@@ -66,14 +67,3 @@
     } catch (e) {}
   })();
 </script>
-
-{{- $ga := .Site.Params.googleAnalytics -}}
-{{ if and $ga (ne $ga "G-PLACEHOLDER") }}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ $ga }}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', '{{ $ga }}');
-</script>
-{{ end }}

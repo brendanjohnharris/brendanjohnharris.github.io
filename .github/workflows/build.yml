@@ -26,8 +26,6 @@ jobs:
       pages: write
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0          # full history for Hugo's enableGitInfo
 
       - name: Fetch the latest CV   # private repo; main.pdf is mounted at /cv/main.pdf
         uses: actions/checkout@v7
@@ -68,6 +66,7 @@ jobs:
       - name: Build
         run: |
           export HUGO_PARAMS_CVUPDATED=$(git -C CurriculumVitae log -1 --format=%cs)
+          export HUGO_PARAMS_SITEUPDATED=$(git log -1 --format=%cs)
           hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - name: Upload artifact

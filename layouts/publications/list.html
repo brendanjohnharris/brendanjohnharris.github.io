@@ -1,18 +1,15 @@
 {{ define "main" }}
 {{- $pubs := hugo.Data.publications -}}
-{{- $me := "Brendan Harris" -}}
 <div class="page-head">
   <h1>Publications &amp; preprints</h1>
   <div class="meta">{{ len $pubs }} entries · ORCID {{ hugo.Data.identity.orcid }}</div>
 </div>
 <div class="pub-list">
-  {{ range $i, $p := $pubs }}
+  {{ range $p := $pubs }}
   <article class="pub">
     <div class="y">{{ $p.year }}</div>
     <div class="body">
-      <h3 class="title"><a href="{{ $p.url }}" rel="noreferrer">{{ $p.title }}</a></h3>
-      <div class="authors">{{ $p.authors | replaceRE $me (printf "<b>%s</b>" $me) | safeHTML }}</div>
-      <div class="venue">{{ $p.venue | htmlEscape | replaceRE `^(.*?)((, vol\.|, art\.|, pp\.).*)?$` "<b>$1</b>$2" | safeHTML }}</div>
+      {{ partial "pub-body.html" $p }}
       <div class="tags">
         {{ partial "pub-tags.html" $p }}
       </div>

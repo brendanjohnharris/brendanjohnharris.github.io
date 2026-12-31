@@ -6,7 +6,7 @@
 <body>
   <div class="site">
     {{ partial "sidebar.html" . }}
-    <main data-screen-label="{{ with .Params.menu_num }}{{ . }} {{ end }}{{ .Title }}">
+    <main>
       {{ block "main" . }}{{ end }}
       {{ partial "footer.html" . }}
     </main>

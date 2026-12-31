@@ -1,13 +1,12 @@
 {{ define "main" }}
 {{- $id := hugo.Data.identity -}}
 {{- $featured := where hugo.Data.publications "featured" true -}}
-{{- $me := "Brendan Harris" -}}
 <div class="landing">
   <section class="hero">
     <div class="sub">{{ $id.role }} · {{ $id.affiliation | replaceRE "School of Physics, " "" }} · Sydney</div>
     <div class="hero-row">
       <div class="hero-text">
-        <h1>{{ index (split $id.name " ") 0 }} {{ delimit (after 1 (split $id.name " ")) " " }}</h1>
+        <h1>{{ $id.name }}</h1>
         <p class="blurb">{{ $id.blurb | safeHTML }}</p>
       </div>
       <div class="hero-photo">
@@ -33,9 +32,7 @@
       <article class="pub featured-pub">
         <div class="y">{{ $p.year }}</div>
         <div class="body">
-          <h3 class="title"><a href="{{ $p.url }}" rel="noreferrer">{{ $p.title }}</a></h3>
-          <div class="authors">{{ $p.authors | replaceRE $me (printf "<b>%s</b>" $me) | safeHTML }}</div>
-          <div class="venue">{{ $p.venue | htmlEscape | replaceRE `^(.*?)((, vol\.|, art\.|, pp\.).*)?$` "<b>$1</b>$2" | safeHTML }}</div>
+          {{ partial "pub-body.html" $p }}
         </div>
         {{ with $p.image }}<a class="featured-img" href="{{ $p.url }}" rel="noreferrer"><img src="{{ . | relURL }}"{{ with $p.image_dark }} class="img-light"{{ end }} alt="" loading="lazy" />{{ with $p.image_dark }}<img class="img-dark" src="{{ . | relURL }}" alt="" loading="lazy" />{{ end }}</a>{{ else }}<span></span>{{ end }}
         <div class="tags tags-stack">

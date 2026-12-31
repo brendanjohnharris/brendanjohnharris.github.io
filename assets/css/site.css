@@ -1,4 +1,3 @@
-/* Brendan Harris — academic minimal personal site */
 /* Colour tokens are emitted by tokens.css from data/colors.yaml (Fathom.jl palette). */
 
 :root {
@@ -52,6 +51,7 @@ a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   letter-spacing: -0.01em;
   margin: 0;
 }
+.sidebar .mark a, .sidebar .mark a:hover { border: none; color: inherit; }
 .sidebar .role {
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -269,9 +269,7 @@ main {
   background: color-mix(in srgb, var(--tint) 14%, transparent);
   transform: translateY(-2px);
 }
-.interest[data-tint="mesopelagic"] { --tint: var(--tag-doi); }
 .interest[data-tint="bermejo"]     { --tint: var(--tag-featured); }
-.interest[data-tint="ianthina"]    { --tint: var(--tag-code); }
 .interest[data-tint="baikal"]      { --tint: var(--tint-baikal); }
 .interest[data-tint="qinghai"]     { --tint: var(--tint-qinghai); }
 .interest .glyph {
@@ -306,16 +304,6 @@ main {
   text-transform: uppercase;
   color: var(--ash);
 }
-.featured .row {
-  display: grid;
-  grid-template-columns: 5rem 1fr;
-  gap: 1.5rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px dotted var(--rule);
-}
-.featured .row .y { font-family: var(--mono); font-size: 0.78rem; color: var(--ash); padding-top: 0.2rem; }
-.featured .row a.t { display: block; font-size: 1.05rem; line-height: 1.35; border: none; }
-.featured .row .meta { font-size: 0.82rem; color: var(--ash); margin-top: 0.2rem; font-family: var(--mono); }
 
 /* ─── publications ──────────────────────────────────────── */
 
@@ -380,7 +368,6 @@ main {
 }
 .pub a.tag:hover { background: var(--tag-c); color: var(--paper); }
 .pub .tag.t-preprint { --tag-c: var(--tag-preprint); }
-.pub .tag.t-featured { --tag-c: var(--tag-featured); }
 .pub .tag.t-doi      { --tag-c: var(--tag-doi); }
 .pub .tag.t-pdf      { --tag-c: var(--tag-pdf); }
 .pub .tag.t-code     { --tag-c: var(--tag-code); }
@@ -461,18 +448,6 @@ main {
   position: relative;
   overflow: hidden;
 }
-.cv-frame .placeholder {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--ash);
-  text-align: center;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 2rem;
-  max-width: 30rem;
-  line-height: 1.7;
-}
-.cv-frame .placeholder b { color: var(--graphite); display: block; font-size: 1rem; letter-spacing: 0; text-transform: none; font-family: var(--serif); margin-bottom: 0.5rem; }
 .cv-frame iframe { width: 100%; height: 100%; border: 0; }
 
 /* ─── footnotes / small ─────────────────────────────────── */
@@ -488,6 +463,7 @@ main {
   text-transform: uppercase;
   display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
 }
+.footnote a, .footnote a:hover { border: none; color: inherit; text-decoration: underline; text-decoration-color: var(--rule); }
 
 /* ─── responsive ────────────────────────────────────────── */
 

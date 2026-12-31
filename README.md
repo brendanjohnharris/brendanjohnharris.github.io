@@ -31,7 +31,7 @@ layouts/
   index.html                 landing page; shows featured publications
   publications/list.html
   cv/list.html               embeds /cv/main.pdf
-  partials/                  head, sidebar, footer, publication tags, icons
+  partials/                  head, sidebar, footer, publication details and tags, icons
 assets/css/
   tokens.css                 Go template; emits colour variables from data/colors.yaml
   site.css                   stylesheet
@@ -73,6 +73,6 @@ python scripts/fetch_publications.py
 
 ## Deployment
 
-`.github/workflows/build.yml` builds and deploys to GitHub Pages on every push to `main`, on manual dispatch, on the `update-cv-submodule` repository dispatch, and monthly. Each build pulls the latest CV, palette and publication data, and passes the CV's last commit date to the CV page header. If the palette or a publication service is unavailable, the build uses the committed copy in `data/`, which the monthly build refreshes.
+`.github/workflows/build.yml` builds and deploys to GitHub Pages on every push to `main`, on manual dispatch, on the `update-cv-submodule` repository dispatch, and monthly. Each build pulls the latest CV, palette and publication data, and passes the last commit dates of the site and the CV to the footer and the CV page header. If the palette or a publication service is unavailable, the build uses the committed copy in `data/`, which the monthly build refreshes.
 
 The CurriculumVitae repository is private and sends that dispatch on every push to its `main`. CI checks it out with a read-only deploy key, stored here as the `CV_DEPLOY_KEY` secret. CI ignores the committed submodule pointer, so it may lag behind.
