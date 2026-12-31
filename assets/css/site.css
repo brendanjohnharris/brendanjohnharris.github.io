@@ -586,7 +586,6 @@ main {
 }
 .cv-bar a { border: 1px solid var(--rule); padding: 0.35rem 0.7rem; color: var(--graphite); }
 .cv-bar a:hover { color: var(--accent); border-color: var(--accent); }
-.cv-bar .src { margin-left: auto; }
 .cv-frame {
   background: var(--vellum);
   border: 1px solid var(--rule);

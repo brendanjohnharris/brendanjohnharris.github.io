@@ -22,11 +22,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive   # CurriculumVitae/main.pdf is mounted at /cv/main.pdf
           fetch-depth: 0          # full history for Hugo's enableGitInfo
 
-      - name: Update CurriculumVitae submodule to latest
-        run: git submodule update --remote --merge CurriculumVitae
+      - name: Fetch the latest CV   # private repo; main.pdf is mounted at /cv/main.pdf
+        uses: actions/checkout@v4
+        with:
+          repository: brendanjohnharris/CurriculumVitae
+          ref: main
+          path: CurriculumVitae
+          ssh-key: ${{ secrets.CV_DEPLOY_KEY }}   # read-only deploy key of the CV repo
+          persist-credentials: false
 
       - name: Sync palette from Fathom.jl
         run: |

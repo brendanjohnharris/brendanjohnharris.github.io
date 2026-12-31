@@ -7,7 +7,7 @@ Source for [brendanjohnharris.github.io](https://brendanjohnharris.github.io), a
 ## Building locally
 
 ```sh
-git submodule update --init      # CurriculumVitae, for the CV page
+git submodule update --init --remote   # latest CurriculumVitae (private; needs access), for the CV page
 hugo server                      # preview at http://localhost:1313
 hugo --minify                    # build into ./public
 ```
@@ -37,7 +37,7 @@ assets/css/
   site.css                   stylesheet
 static/img/                  images; full-size originals are excluded from the build in hugo.toml
 scripts/fetch_publications.py
-CurriculumVitae/             git submodule; main.pdf is mounted at /cv/main.pdf
+CurriculumVitae/             git submodule (private repo); main.pdf is mounted at /cv/main.pdf
 ```
 
 The `presentations` and `software` sections have layouts and data but are disabled with `build: {render: never}` in their `_index.md`.
@@ -74,4 +74,4 @@ python scripts/fetch_publications.py
 
 `.github/workflows/build.yml` builds and deploys to GitHub Pages on every push to `main`, on manual dispatch, and on the `update-cv-submodule` repository dispatch. Each build pulls the latest CV, palette and publication data, and passes the CV's last commit date to the CV page header.
 
-`.github/workflows/update-cv-submodule.yml` runs on the same dispatch, sent by the CurriculumVitae repository, and commits the new submodule pointer.
+The CurriculumVitae repository is private and sends that dispatch on every push to its `main`. CI checks it out with a read-only deploy key, stored here as the `CV_DEPLOY_KEY` secret. CI ignores the committed submodule pointer, so it may lag behind.
