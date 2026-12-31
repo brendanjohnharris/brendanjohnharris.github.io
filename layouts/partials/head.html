@@ -1,4 +1,4 @@
-{{- $id := .Site.Data.identity -}}
+{{- $id := hugo.Data.identity -}}
 {{- $title := cond .IsHome .Site.Title (printf "%s · %s" .Title .Site.Title) -}}
 {{- $desc := .Site.Params.description -}}
 {{- $ogImg := absURL "img/og-card.jpg" -}}

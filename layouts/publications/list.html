@@ -1,9 +1,9 @@
 {{ define "main" }}
-{{- $pubs := .Site.Data.publications -}}
+{{- $pubs := hugo.Data.publications -}}
 {{- $me := "Brendan Harris" -}}
 <div class="page-head">
   <h1>Publications &amp; preprints</h1>
-  <div class="meta">{{ len $pubs }} entries · ORCID {{ .Site.Data.identity.orcid }}</div>
+  <div class="meta">{{ len $pubs }} entries · ORCID {{ hugo.Data.identity.orcid }}</div>
 </div>
 <div class="pub-list">
   {{ range $i, $p := $pubs }}

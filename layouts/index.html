@@ -1,6 +1,6 @@
 {{ define "main" }}
-{{- $id := .Site.Data.identity -}}
-{{- $featured := where .Site.Data.publications "featured" true -}}
+{{- $id := hugo.Data.identity -}}
+{{- $featured := where hugo.Data.publications "featured" true -}}
 {{- $me := "Brendan Harris" -}}
 <div class="landing">
   <section class="hero">

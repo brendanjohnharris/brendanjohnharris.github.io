@@ -4,6 +4,7 @@
   authors: Brendan Harris, Pulin Gong
   venue: arXiv:2609.37355
   year: '2026'
+  date: '2026-09-29'
   url: https://doi.org/10.48550/arxiv.2609.37355
   tag: preprint
   citations: 0
@@ -18,10 +19,11 @@
   authors: Brendan Harris, Pulin Gong
   venue: Nature Communications, vol. 17, art. 2629
   year: '2026'
+  date: '2026-01-30'
   url: https://doi.org/10.1038/s41467-026-68893-4
   tag: article
-  citations: 5
-  percentile: 97
+  citations: 13
+  percentile: 99
   featured: true
   code: https://github.com/brendanjohnharris/SpatiotemporalMotifs.jl
   image: img/spatiotemporal_motifs-600.webp
@@ -32,10 +34,11 @@
     Valerio Zerbi, Ben D. Fulcher
   venue: Aperture Neuro, vol. 5
   year: '2025'
+  date: '2025-07-15'
   url: https://doi.org/10.52294/001c.140433
   tag: article
-  citations: 0
-  percentile: null
+  citations: 1
+  percentile: 68
   featured: false
   code: https://github.com/DynamicsAndNeuralSystems/catchaMouse16
 - doi: 10.1103/physrevx.14.031021
@@ -43,34 +46,50 @@
   authors: Brendan Harris, Leonardo L. Gollo, Ben D. Fulcher
   venue: Physical Review X, vol. 14, art. 031021
   year: '2024'
+  date: '2024-08-08'
   url: https://doi.org/10.1103/physrevx.14.031021
   tag: article
-  citations: 21
-  percentile: 94
+  citations: 28
+  percentile: 96
   featured: true
   code: https://github.com/brendanjohnharris/Criticality
   image: img/criticality-480.webp
   news: https://theconversation.com/crashes-blackouts-and-climate-tipping-points-how-can-we-tell-when-a-system-is-close-to-the-edge-236683
   video: https://www.youtube.com/watch?v=4_rIMEl-pcU
+- doi: 10.1109/embc53108.2024.10782631
+  title: Default Mode Network Detection using EEG in Real-time
+  authors: Navin Cooray, Chetan Gohil, Brendan Harris, Shaun Frost, Cameron Higgins
+  venue: 2024 46th Annual International Conference of the IEEE Engineering in Medicine
+    and Biology Society (EMBC), pp. 1-4
+  year: '2024'
+  date: '2024-07-15'
+  url: https://doi.org/10.1109/embc53108.2024.10782631
+  tag: article
+  citations: 5
+  percentile: 78
+  featured: false
 - doi: 10.1038/s42003-024-06228-z
   title: 'Distributed and dynamical communication: a mechanism for flexible cortico-cortical
     interactions and its functional roles in visual attention'
   authors: Shencong Ni, Brendan Harris, Pulin Gong
   venue: Communications Biology, vol. 7, art. 550
   year: '2024'
+  date: '2024-05-08'
   url: https://doi.org/10.1038/s42003-024-06228-z
   tag: article
-  citations: 9
-  percentile: 89
+  citations: 13
+  percentile: 90
   featured: false
+  code: https://github.com/BrainDynamicsUSYD/Distributed_and_dynamical_communication
 - doi: 10.1109/jlt.2021.3072504
   title: Approximate Modal Cut-Off Wavelengths and the V-Parameter for M-type Optical
     Fibers and Its Novel Applications
   authors: Deepak Jain, Mark George, Brendan Harris, Simon Fleming
   venue: Journal of Lightwave Technology, vol. 39, pp. 4478-4488
   year: '2021'
+  date: '2021-07-00'
   url: https://doi.org/10.1109/jlt.2021.3072504
   tag: article
-  citations: 9
-  percentile: 89
+  citations: 10
+  percentile: 79
   featured: false

@@ -22,3 +22,6 @@
   code: https://github.com/brendanjohnharris/WorkingRegime.jl
   image: img/input_field_light-480.webp  # WorkingRegime.jl scripts/Cover_input_field.jl
   image_dark: img/input_field_dark-480.webp
+
+"10.1109/embc53108.2024.10782631":
+  add: true  # EMBC 2024 conference paper, not on ORCID

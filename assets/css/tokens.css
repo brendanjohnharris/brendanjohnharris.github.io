@@ -1,5 +1,5 @@
 {{/* Emits CSS variables from data/colors.yaml (synced from Fathom.jl/test/colors.yaml in CI). */}}
-{{- $c := .Site.Data.colors -}}
+{{- $c := hugo.Data.colors -}}
 {{- $bathypelagic  := index $c "bathypelagic" -}}
 {{- $abyad         := index $c "abyad" -}}
 {{- $mesopelagic   := index $c "mesopelagic" -}}

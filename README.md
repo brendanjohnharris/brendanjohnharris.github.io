@@ -12,12 +12,12 @@ hugo server                      # preview at http://localhost:1313
 hugo --minify                    # build into ./public
 ```
 
-CI builds with Hugo 0.167.0 (extended). Without the CurriculumVitae submodule the site still builds, but the CV page has no PDF.
+CI builds with Hugo 0.173.2 (extended). Without the CurriculumVitae submodule the site still builds, but the CV page has no PDF.
 
 ## Layout
 
 ```
-hugo.toml                    config, nav menu, module mounts, excluded static files
+hugo.toml                    config, nav menu, module mounts
 content/                     one _index.md per section (front matter only)
 data/
   identity.yaml              name, role, contacts, blurb, research interests
@@ -35,7 +35,8 @@ layouts/
 assets/css/
   tokens.css                 Go template; emits colour variables from data/colors.yaml
   site.css                   stylesheet
-static/img/                  images; full-size originals are excluded from the build in hugo.toml
+static/img/                  images; as published
+originals/                   full-size images; not published
 scripts/fetch_publications.py
 CurriculumVitae/             git submodule (private repo); main.pdf is mounted at /cv/main.pdf
 ```
@@ -68,10 +69,10 @@ python scripts/fetch_publications.py
 
 **Palette.** `data/colors.yaml` is a committed copy of [Fathom.jl/test/colors.yaml](https://github.com/brendanjohnharris/Fathom.jl/blob/main/test/colors.yaml); CI fetches the current version before each build. `assets/css/tokens.css` maps named colours to CSS variables for the light and dark schemes, with hard-coded fallbacks for missing keys.
 
-**Images.** Since landing-page thumbnails are displayed at 200 px wide or less, a large source image gets a downsampled copy (`criticality-480.webp` from `criticality.webp`, and likewise for `me` and `spatiotemporal_motifs`). Files listed under `excludeFiles` in `hugo.toml`, such as full-size originals, stay in the repository but are not published.
+**Images.** Since landing-page thumbnails are displayed at 200 px wide or less, a large source image gets a downsampled copy (`criticality-480.webp` from `criticality.webp`, and likewise for `me` and `spatiotemporal_motifs`). The full-size images are in `originals/`, which is not published.
 
 ## Deployment
 
-`.github/workflows/build.yml` builds and deploys to GitHub Pages on every push to `main`, on manual dispatch, and on the `update-cv-submodule` repository dispatch. Each build pulls the latest CV, palette and publication data, and passes the CV's last commit date to the CV page header.
+`.github/workflows/build.yml` builds and deploys to GitHub Pages on every push to `main`, on manual dispatch, on the `update-cv-submodule` repository dispatch, and monthly. Each build pulls the latest CV, palette and publication data, and passes the CV's last commit date to the CV page header. If the palette or a publication service is unavailable, the build uses the committed copy in `data/`, which the monthly build refreshes.
 
 The CurriculumVitae repository is private and sends that dispatch on every push to its `main`. CI checks it out with a read-only deploy key, stored here as the `CV_DEPLOY_KEY` secret. CI ignores the committed submodule pointer, so it may lag behind.

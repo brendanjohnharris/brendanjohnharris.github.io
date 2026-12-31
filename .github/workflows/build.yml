@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
   repository_dispatch:
     types: [update-cv-submodule]
+  schedule:
+    - cron: "17 3 1 * *"   # monthly, to refresh citation counts
 
 permissions:
   contents: read
@@ -19,13 +21,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # for the monthly data commit
+      pages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0          # full history for Hugo's enableGitInfo
 
       - name: Fetch the latest CV   # private repo; main.pdf is mounted at /cv/main.pdf
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: brendanjohnharris/CurriculumVitae
           ref: main
@@ -35,14 +40,17 @@ jobs:
 
       - name: Sync palette from Fathom.jl
         run: |
-          curl -fsSL https://raw.githubusercontent.com/brendanjohnharris/Fathom.jl/main/test/colors.yaml \
-            -o data/colors.yaml
+          curl -fsSL --retry 3 --max-time 30 -o "$RUNNER_TEMP/colors.yaml" \
+            https://raw.githubusercontent.com/brendanjohnharris/Fathom.jl/main/test/colors.yaml \
+            && mv "$RUNNER_TEMP/colors.yaml" data/colors.yaml \
+            || echo "::warning::palette download failed; using the committed copy"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: Fetch publications from ORCID
+        continue-on-error: true   # the committed data/publications.yaml is the fallback
         run: |
           pip install requests pyyaml
           python scripts/fetch_publications.py
@@ -50,12 +58,12 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 0.167.0  # latest deprecates languageCode and .Site.Data
+          hugo-version: 0.173.2
           extended: true
 
       - name: Configure Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Build
         run: |
@@ -63,9 +71,17 @@ jobs:
           hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
+
+      - name: Save the refreshed data   # keeps the fallback recent
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git diff --quiet -- data || (git commit -m "Refresh publication data" -- data && git push)
 
   deploy:
     needs: build
@@ -76,4 +92,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

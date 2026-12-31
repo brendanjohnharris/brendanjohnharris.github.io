@@ -1,4 +1,4 @@
-{{- $id := .Site.Data.identity -}}
+{{- $id := hugo.Data.identity -}}
 <aside class="sidebar">
   <div>
     <h2 class="mark"><a href="{{ "/" | relURL }}" style="border:none;color:inherit">{{ index (split $id.name " ") 0 }} <span class="last">{{ delimit (after 1 (split $id.name " ")) " " }}</span></a></h2>
