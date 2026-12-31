@@ -19,7 +19,6 @@
     </div>
     <div class="metrics">
       {{ if gt ($p.citations | default 0) 0 }}<a class="m" href="https://scholar.google.com/scholar?q={{ $p.doi }}" rel="noreferrer" title="Lower bound from OpenAlex + Semantic Scholar; click for Google Scholar"><span class="v">{{ $p.citations }}+</span> <span class="l">{{ if eq $p.citations 1 }}cite{{ else }}cites{{ end }}</span></a>{{ end }}
-      {{ with $p.percentile }}<div class="m" title="Citation percentile in field/year (OpenAlex)"><span class="v">top {{ sub 100 . }}%</span></div>{{ end }}
     </div>
   </article>
   {{ end }}

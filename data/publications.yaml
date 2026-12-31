@@ -8,7 +8,6 @@
   url: https://doi.org/10.48550/arxiv.2609.37355
   tag: preprint
   citations: 0
-  percentile: null
   featured: true
   code: https://github.com/brendanjohnharris/WorkingRegime.jl
   image: img/input_field_light-480.webp
@@ -23,7 +22,6 @@
   url: https://doi.org/10.1038/s41467-026-68893-4
   tag: article
   citations: 13
-  percentile: 99
   featured: true
   code: https://github.com/brendanjohnharris/SpatiotemporalMotifs.jl
   image: img/spatiotemporal_motifs-600.webp
@@ -38,7 +36,6 @@
   url: https://doi.org/10.52294/001c.140433
   tag: article
   citations: 1
-  percentile: 68
   featured: false
   code: https://github.com/DynamicsAndNeuralSystems/catchaMouse16
 - doi: 10.1103/physrevx.14.031021
@@ -50,7 +47,6 @@
   url: https://doi.org/10.1103/physrevx.14.031021
   tag: article
   citations: 28
-  percentile: 96
   featured: true
   code: https://github.com/brendanjohnharris/Criticality
   image: img/criticality-480.webp
@@ -66,7 +62,6 @@
   url: https://doi.org/10.1109/embc53108.2024.10782631
   tag: article
   citations: 5
-  percentile: 78
   featured: false
 - doi: 10.1038/s42003-024-06228-z
   title: 'Distributed and dynamical communication: a mechanism for flexible cortico-cortical
@@ -78,7 +73,6 @@
   url: https://doi.org/10.1038/s42003-024-06228-z
   tag: article
   citations: 13
-  percentile: 90
   featured: false
   code: https://github.com/BrainDynamicsUSYD/Distributed_and_dynamical_communication
 - doi: 10.1109/jlt.2021.3072504
@@ -91,5 +85,4 @@
   url: https://doi.org/10.1109/jlt.2021.3072504
   tag: article
   citations: 10
-  percentile: 79
   featured: false

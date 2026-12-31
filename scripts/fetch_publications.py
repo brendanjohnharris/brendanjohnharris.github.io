@@ -227,8 +227,6 @@ def main() -> int:
         if oa is None or s2 is None:
             counts.append(prev.get("citations") or 0)
         entry["citations"] = max(counts)
-        entry["percentile"] = prev.get("percentile") if oa is None else \
-            (oa.get("cited_by_percentile_year") or {}).get("min")
         entry["featured"] = bool(ov.get("featured", False))
         if bib_code.get(doi):
             entry["code"] = bib_code[doi]
