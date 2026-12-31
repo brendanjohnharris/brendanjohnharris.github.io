@@ -1,68 +1,125 @@
-- date: Apr 2026
-  venue: Maths in the Brain
-  kind: Talk
-  title: Anomalous dynamics in the working regime of the visual cortex
-  note: "Prize: Best ECR talk"
-  embed: pdf
+# Talks and first-author posters, newest first; keep in step with the CV.
+# Optional keys: note, pdf, doi, code, news, video.
 
-- date: Jun 2025
-  venue: OHBM 2025, Brisbane
+- date: Nov 2026
+  title: "Inferring stimulus-engaged subspaces from noisy and redundant population activity with Baseline PCA"
+  venue: "Neuroscience 2026 (SfN), Washington, DC, USA"
   kind: Poster
-  title: Nested spatiotemporal dynamics organize hierarchical processing in the mouse visual cortex
-  note: "#2072"
-  embed: pdf
+  note: "LBP076.24"
+  pdf: https://github.com/brendanjohnharris/SfN_2026/blob/main/SfN_2026.pdf
+
+- date: Jul 2026
+  title: "Beyond PCA: isolating dataset-specific constraints from high-dimensional data"
+  venue: "Sydney–Tokyo: Neural and Nonlinear Dynamics Workshop"
+  kind: Talk
+
+- date: Jun 2026
+  title: "Nested spatiotemporal θ–γ waves organize hierarchical visual processing"
+  venue: "Neural Systems and Behaviour Lab, Monash University"
+  kind: Invited talk
+
+- date: Apr 2026
+  title: "Anomalous dynamics in the working regime of the visual cortex"
+  venue: "Maths in the Brain, Melbourne"
+  kind: Talk
+  note: "best ECR talk prize"
+  pdf: https://github.com/brendanjohnharris/MiB_2026/blob/main/MiB_2026.pdf
 
 - date: Jun 2025
-  venue: EPC/APCV 2025, UNSW
+  title: "Nested spatiotemporal dynamics organize hierarchical processing in the mouse visual cortex"
+  venue: "OHBM 2025, Brisbane, Australia"
+  kind: Poster
+  note: "2072"
+  pdf: https://github.com/brendanjohnharris/OHBM_2025/blob/main/OHBM2025.pdf
+
+- date: Jun 2025
+  title: "Spatiotemporal theta–gamma waves organize hierarchical processing in the mouse visual cortex"
+  venue: "EPC/APCV 2025, The University of New South Wales"
   kind: Talk
-  title: Spatiotemporal theta–gamma waves organize hierarchical processing in the mouse visual cortex
-  embed: slidev
 
 - date: May 2025
-  venue: CNIR / IBS, Republic of Korea
+  title: "Nested spatiotemporal θ–γ waves organize hierarchical visual processing"
+  venue: "Center for Neuroscience Imaging Research, IBS, Republic of Korea"
   kind: Invited talk
-  title: Nested spatiotemporal θ–γ waves organize hierarchical visual processing
-  embed: slidev
 
 - date: Mar 2025
-  venue: COSYNE 2025, Montreal
+  title: "Tracking the distance to criticality across the mouse visual hierarchy"
+  venue: "COSYNE 2025, Montreal, Canada"
   kind: Poster
-  title: Tracking the distance to criticality across the mouse visual hierarchy
-  note: "#1–117"
-  embed: pdf
+  note: "1–117"
+  pdf: https://github.com/brendanjohnharris/Cosyne_2025/blob/main/COSYNE2025.pdf
 
 - date: Feb 2025
-  venue: NeuroEng 2025, Melbourne
+  title: "Nested spatiotemporal theta–gamma waves organize hierarchical visual processing"
+  venue: "NeuroEng 2025, The University of Melbourne"
   kind: Talk
-  title: Nested spatiotemporal theta–gamma waves organize hierarchical visual processing
-  embed: slidev
+
+- date: Aug 2024
+  title: "Spatiotemporal θ–γ waves in the mouse visual cortex"
+  venue: "Emerging Aspirations in Complex Systems, The University of Sydney"
+  kind: Workshop talk
+
+- date: May 2024
+  title: "Spatiotemporal θ–γ waves in the mouse visual cortex"
+  venue: "School of Physics HDR symposium, The University of Sydney"
+  kind: Workshop talk
 
 - date: Oct 2023
-  venue: "MIP:Lab, Geneva"
+  title: "Nested and non-stationary oscillatory bursts underlie flexible inter-areal neural communication"
+  venue: "IBRO World Congress 2023, Granada, Spain"
+  kind: Poster
+  note: "S783"
+  doi: 10.1016/j.ibneur.2023.08.1612
+
+- date: Oct 2023
+  title: "Burst-based inter-areal neural communication"
+  venue: "MIP:Lab, Geneva Biotech Campus, Switzerland"
   kind: Invited talk
-  title: Burst-based inter-areal neural communication
-  embed: slidev
 
 - date: Jul 2023
-  venue: Cognitive Neuroscience Hub, Melbourne
+  title: "Burst-based inter-areal neural communication"
+  venue: "tLab, Monash University"
   kind: Invited talk
-  title: Burst-based inter-areal neural communication
-  embed: slidev
+
+- date: Jul 2023
+  title: "Burst-based inter-areal neural communication"
+  venue: "Cognitive Neuroscience Hub, The University of Melbourne"
+  kind: Invited talk
 
 - date: Jan 2023
-  venue: C3-2023, Heron Island
+  title: "Burst-based inter-areal neural communication"
+  venue: "Complexity, Criticality and Computation Symposium, Heron Island"
   kind: Workshop talk
-  title: Burst-based inter-areal neural communication
-  embed: pdf
 
 - date: Oct 2022
-  venue: Yale Medical School
+  title: "Feature-based analysis of neural time series"
+  venue: "Yale Medical School"
   kind: Invited talk
-  title: Feature-based analysis of neural time series
-  embed: slidev
+
+- date: Aug 2022
+  title: "Inferring parametric variation across non-stationary neural time series"
+  venue: "Emerging Aspirations in Complex Systems, The University of Sydney"
+  kind: Workshop talk
 
 - date: Jul 2022
-  venue: CNS*2022, Melbourne
+  title: "Inferring parametric variation across non-stationary neural time series"
+  venue: "CNS*2022, Melbourne, Australia"
+  kind: Workshop talk
+
+- date: Jul 2022
+  title: "Summarizing non-stationarity in spatio-temporal neural data"
+  venue: "CNS*2022, Melbourne, Australia"
   kind: Poster
-  title: Summarizing non-stationarity in spatio-temporal neural data
-  embed: pdf
+  note: "P36"
+  doi: 10.1007/s10827-022-00841-9
+
+- date: Jun 2022
+  title: "Summarizing non-stationarity in spatio-temporal neural data"
+  venue: "OHBM 2022"
+  kind: Virtual poster
+
+- date: Dec 2021
+  title: "Summarizing non-stationarity in spatio-temporal neural data"
+  venue: "Neuromatch 4.0"
+  kind: Flash talk
+  video: https://youtu.be/mt_T8WhJmWM

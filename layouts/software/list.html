@@ -1,21 +1,19 @@
 {{ define "main" }}
-{{- $soft := .Site.Data.software -}}
+{{- $packages := hugo.Data.software -}}
 <div class="page-head">
   <h1>Software</h1>
-  <div class="meta">{{ len $soft }} packages · primarily Julia</div>
+  <div class="meta">{{ len $packages }} projects</div>
 </div>
-<div class="soft-grid">
-  {{ range $soft }}
-  <a class="soft-card" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-    <div class="arrow">↗</div>
-    <div class="glyph">{{ partial "glyphs.html" .glyph }}</div>
-    <div class="name">{{ .name }}</div>
-    <div class="blurb">{{ .blurb }}</div>
-    <div class="foot">
-      <span class="role">{{ .role }}</span>
-      <span>{{ .lang }}</span>
+<div class="pub-list">
+  {{ range $packages }}
+  <article class="pub">
+    <div class="y">{{ .lang }}</div>
+    <div class="body">
+      <h3 class="title"><a href="{{ .code }}" rel="noreferrer">{{ .name }}</a></h3>
+      <div class="authors">{{ .description }}</div>
+      <div class="tags">{{ partial "pub-tags.html" . }}</div>
     </div>
-  </a>
+  </article>
   {{ end }}
 </div>
 {{ end }}
