@@ -26,6 +26,9 @@ a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: inherit; }
 
+.skip { position: absolute; left: -100vw; z-index: 1; padding: 0.5rem 1rem; background: var(--paper); }
+.skip:focus { left: 0; }
+
 /* ─── layout ────────────────────────────────────────────── */
 
 .site {
@@ -38,7 +41,7 @@ a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   border-right: 1px solid var(--rule);
   padding: 2.5rem var(--gutter) 2rem;
   position: sticky; top: 0; align-self: start;
-  height: 100vh;
+  height: 100vh; overflow-y: auto;
   display: flex; flex-direction: column; gap: 1.5rem;
   background: var(--paper);
 }
@@ -278,7 +281,7 @@ main {
   justify-content: center;
   color: var(--tint);
 }
-.interest h3 {
+.interest h2 {
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(1.05rem, 1.6vw, 1.35rem);
@@ -296,7 +299,9 @@ main {
   grid-template-columns: 1fr;
   gap: 0.75rem;
 }
-.featured .lbl {
+.featured h2 {
+  margin: 0;
+  font-weight: 400;
   font-family: var(--mono);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
@@ -449,6 +454,12 @@ main {
 }
 .cv-frame iframe { width: 100%; height: 100%; border: 0; }
 
+/* Phones and tablets show an embedded PDF badly or not at all, so leave only the buttons */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .cv-frame { display: none; }
+  .cv-bar a { flex: 1; padding: 0.9rem 0.7rem; text-align: center; font-size: 0.85rem; }
+}
+
 /* ─── footnotes / small ─────────────────────────────────── */
 
 .footnote {
@@ -467,7 +478,7 @@ main {
 /* ─── responsive ────────────────────────────────────────── */
 
 @media (max-width: 760px) {
-  .site { grid-template-columns: 1fr; }
+  .site { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .sidebar {
     position: static; height: auto;
     border-right: none; border-bottom: 1px solid var(--rule);
@@ -475,7 +486,7 @@ main {
   }
   .nav { flex-direction: row; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
   .nav a .num { display: none; }
-  .nav a.active::before { content: ""; margin: 0; }
+  .nav a.active::before { display: none; }
   .contacts { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-top: 0; padding-top: 1rem; }
   .contacts a.row.link { padding: 0.25rem; }
   .contacts a.row.link .ico { width: 18px; height: 18px; }
@@ -492,4 +503,9 @@ main {
     aspect-ratio: 600 / 628;
     align-self: flex-start;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .interest:hover, .landing .hero-photo img:hover { transform: none; }
 }

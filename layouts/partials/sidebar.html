@@ -1,14 +1,14 @@
 {{- $id := hugo.Data.identity -}}
 <aside class="sidebar">
   <div>
-    <h2 class="mark"><a href="{{ "/" | relURL }}">{{ $id.name }}</a></h2>
+    <div class="mark"><a href="{{ "/" | relURL }}">{{ $id.name }}</a></div>
     <div class="role"><span>{{ $id.role }}</span><span>The University of Sydney</span></div>
   </div>
 
   <nav class="nav">
     {{ range .Site.Menus.main }}
       {{- $active := or (eq $.RelPermalink .URL) (and $.IsHome (eq .URL "/")) -}}
-      <a href="{{ .URL | relURL }}"{{ if $active }} class="active"{{ end }}>
+      <a href="{{ .URL | relURL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>
         <span class="num">{{ .Params.num }}</span><span>{{ .Name }}</span>
       </a>
     {{ end }}

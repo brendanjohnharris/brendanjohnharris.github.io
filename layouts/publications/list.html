@@ -9,7 +9,7 @@
   <article class="pub">
     <div class="y">{{ $p.year }}</div>
     <div class="body">
-      {{ partial "pub-body.html" $p }}
+      {{ partial "pub-body.html" (dict "pub" $p "heading" "h2") }}
       <div class="tags">
         {{ partial "pub-tags.html" $p }}
       </div>

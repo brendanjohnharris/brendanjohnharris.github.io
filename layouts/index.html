@@ -19,20 +19,20 @@
     {{ range $id.interests }}
     <div class="interest" data-tint="{{ .tint }}">
       <span class="glyph">{{ partial "interest-glyph.html" .glyph }}</span>
-      <h3>{{ .heading }}</h3>
+      <h2>{{ .heading }}</h2>
     </div>
     {{ end }}
   </section>
 
   <section class="featured">
-    <div class="lbl">Selected work</div>
+    <h2>Selected work</h2>
     <div class="pub-list">
       {{ range first 3 $featured }}
       {{ $p := . }}
       <article class="pub featured-pub">
         <div class="y">{{ $p.year }}</div>
         <div class="body">
-          {{ partial "pub-body.html" $p }}
+          {{ partial "pub-body.html" (dict "pub" $p "heading" "h3") }}
         </div>
         {{ with $p.image }}<a class="featured-img" href="{{ $p.url }}" rel="noreferrer"><img src="{{ . | relURL }}"{{ with $p.image_dark }} class="img-light"{{ end }} alt="" loading="lazy" />{{ with $p.image_dark }}<img class="img-dark" src="{{ . | relURL }}" alt="" loading="lazy" />{{ end }}</a>{{ else }}<span></span>{{ end }}
         <div class="tags tags-stack">

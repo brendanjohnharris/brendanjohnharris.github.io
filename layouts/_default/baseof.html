@@ -4,9 +4,10 @@
   {{ partial "head.html" . }}
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <div class="site">
     {{ partial "sidebar.html" . }}
-    <main>
+    <main id="main">
       {{ block "main" . }}{{ end }}
       {{ partial "footer.html" . }}
     </main>

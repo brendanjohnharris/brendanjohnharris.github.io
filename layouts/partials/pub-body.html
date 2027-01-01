@@ -1,5 +1,8 @@
-{{- /* Title, authors and venue of one publication; the site owner's name and the journal name are bold. */ -}}
+{{- /* Title (at the given heading level), authors and venue of one publication; the site owner's name and the journal name are bold. */ -}}
 {{- $me := hugo.Data.identity.name | htmlEscape -}}
-<h3 class="title"><a href="{{ .url }}" rel="noreferrer">{{ .title }}</a></h3>
+{{- $h := .heading -}}
+{{- with .pub -}}
+{{ printf `<%s class="title">` $h | safeHTML }}<a href="{{ .url }}" rel="noreferrer">{{ .title }}</a>{{ printf "</%s>" $h | safeHTML }}
 <div class="authors">{{ replace (.authors | htmlEscape) $me (printf "<b>%s</b>" $me) | safeHTML }}</div>
 <div class="venue">{{ .venue | htmlEscape | replaceRE `^(.*?)((, vol\.|, art\.|, pp\.).*)?$` "<b>$1</b>$2" | safeHTML }}</div>
+{{- end -}}
