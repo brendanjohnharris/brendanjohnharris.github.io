@@ -21,7 +21,7 @@
   date: '2026-01-30'
   url: https://doi.org/10.1038/s41467-026-68893-4
   tag: article
-  citations: 13
+  citations: 14
   featured: true
   code: https://github.com/brendanjohnharris/SpatiotemporalMotifs.jl
   image: img/spatiotemporal_motifs-600.webp
