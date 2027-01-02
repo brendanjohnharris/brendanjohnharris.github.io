@@ -1,6 +1,6 @@
 # Per-DOI overrides for fetch_publications.py.
 # Code links come from CurriculumVitae/theBibliography.bib (url = {github.com/...}); not here.
-# Use this file for: add (not on ORCID), skip (drop entry), featured (homepage), code, pdf, news, video, image (homepage card), image_dark (dark-theme variant).
+# Use this file for: add (not on ORCID), skip (drop entry), featured (homepage), code, pdf, news, video, image (homepage card), image_dark (dark-theme variant), image_alt (description for screen readers).
 
 "10.1007/s10827-022-00841-9":
   skip: true  # CNS 2022 conference proceedings supplement (not a paper)
@@ -10,11 +10,13 @@
 "10.1103/physrevx.14.031021":
   featured: true
   image: img/criticality-480.webp
+  image_alt: Noisy trajectories in a bifurcating potential
   news: https://theconversation.com/crashes-blackouts-and-climate-tipping-points-how-can-we-tell-when-a-system-is-close-to-the-edge-236683
   video: https://www.youtube.com/watch?v=4_rIMEl-pcU
 "10.1038/s41467-026-68893-4":
   featured: true
   image: img/spatiotemporal_motifs-600.webp
+  image_alt: Gamma bursts nested in a theta wave across cortical layers
 
 "10.48550/arxiv.2609.37355":
   add: true  # arXiv preprint, not yet on ORCID
@@ -22,6 +24,7 @@
   code: https://github.com/brendanjohnharris/WorkingRegime.jl
   image: img/input_field_light-480.webp  # WorkingRegime.jl scripts/Cover_input_field.jl
   image_dark: img/input_field_dark-480.webp
+  image_alt: Trajectory of an activity packet over the input field
 
 "10.1109/embc53108.2024.10782631":
   add: true  # EMBC 2024 conference paper, not on ORCID

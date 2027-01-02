@@ -230,7 +230,7 @@ def main() -> int:
         entry["featured"] = bool(ov.get("featured", False))
         if bib_code.get(doi):
             entry["code"] = bib_code[doi]
-        entry.update({k: ov[k] for k in ("code", "pdf", "image", "image_dark", "news", "video") if k in ov})
+        entry.update({k: ov[k] for k in ("code", "pdf", "image", "image_dark", "image_alt", "news", "video") if k in ov})
         entries.append(entry)
 
     if not entries:

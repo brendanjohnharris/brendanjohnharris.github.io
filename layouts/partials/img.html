@@ -1,0 +1,4 @@
+{{- /* Image from static/ with its real width and height, so the page does not shift while it loads. Takes src, alt and optional class and loading. */ -}}
+{{- $size := imageConfig (printf "static/%s" .src) -}}
+<img src="{{ .src | relURL }}" width="{{ $size.Width }}" height="{{ $size.Height }}"{{ with .class }} class="{{ . }}"{{ end }} alt="{{ .alt }}" loading="{{ .loading | default "lazy" }}" />
+{{- /**/ -}}

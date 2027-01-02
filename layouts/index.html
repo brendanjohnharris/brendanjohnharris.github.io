@@ -10,7 +10,7 @@
         <p class="blurb">{{ $id.blurb | safeHTML }}</p>
       </div>
       <div class="hero-photo">
-        <img src="{{ "img/me-720.webp" | relURL }}" alt="{{ $id.name }}" loading="eager" />
+        {{ partial "img.html" (dict "src" "img/me-720.webp" "alt" $id.name "loading" "eager") }}
       </div>
     </div>
   </section>
@@ -34,7 +34,10 @@
         <div class="body">
           {{ partial "pub-body.html" (dict "pub" $p "heading" "h3") }}
         </div>
-        {{ with $p.image }}<a class="featured-img" href="{{ $p.url }}" rel="noreferrer"><img src="{{ . | relURL }}"{{ with $p.image_dark }} class="img-light"{{ end }} alt="" loading="lazy" />{{ with $p.image_dark }}<img class="img-dark" src="{{ . | relURL }}" alt="" loading="lazy" />{{ end }}</a>{{ else }}<span></span>{{ end }}
+        {{ with $p.image }}{{ $alt := $p.image_alt | default $p.title }}<a class="featured-img" href="{{ $p.url }}" rel="noreferrer">
+          {{ partial "img.html" (dict "src" . "alt" $alt "class" (cond (isset $p "image_dark") "img-light" "")) }}
+          {{ with $p.image_dark }}{{ partial "img.html" (dict "src" . "alt" $alt "class" "img-dark") }}{{ end }}
+        </a>{{ else }}<span></span>{{ end }}
         <div class="tags tags-stack">
           {{ partial "pub-tags.html" $p }}
         </div>

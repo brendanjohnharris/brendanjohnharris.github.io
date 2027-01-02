@@ -208,11 +208,8 @@ main {
 }
 .landing .hero-photo img {
   display: block;
-  max-height: 100%;
-  max-width: 100%;
-  width: auto;
+  width: 100%;  /* auto would reserve no space until the photo loads */
   height: auto;
-  object-fit: contain;
   border-radius: 10px;
   transition: filter .35s ease, transform .35s ease;
 }
@@ -494,7 +491,7 @@ main {
   main { padding: 2rem var(--gutter) 4rem; }
   .pub, .pub.featured-pub { grid-template-columns: 1fr; gap: 0.4rem; }
   .pub.featured-pub .featured-img { justify-content: flex-start; min-height: 0; }
-  .pub.featured-pub .featured-img img { position: static; transform: none; max-height: 10rem; }
+  .pub.featured-pub .featured-img img { position: static; transform: none; height: 10rem; }  /* fixed height reserves the space before loading */
   .pub .tags-stack { justify-content: start; }
   .pub .metrics { display: none; }
   .landing .hero-row { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }

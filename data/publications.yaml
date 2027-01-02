@@ -12,6 +12,7 @@
   code: https://github.com/brendanjohnharris/WorkingRegime.jl
   image: img/input_field_light-480.webp
   image_dark: img/input_field_dark-480.webp
+  image_alt: Trajectory of an activity packet over the input field
 - doi: 10.1038/s41467-026-68893-4
   title: Nested spatiotemporal theta–gamma waves organize hierarchical processing
     across the mouse visual cortex
@@ -25,6 +26,7 @@
   featured: true
   code: https://github.com/brendanjohnharris/SpatiotemporalMotifs.jl
   image: img/spatiotemporal_motifs-600.webp
+  image_alt: Gamma bursts nested in a theta wave across cortical layers
 - doi: 10.52294/001c.140433
   title: Canonical time-series features for characterizing biologically informative
     dynamical patterns in fMRI
@@ -50,6 +52,7 @@
   featured: true
   code: https://github.com/brendanjohnharris/Criticality
   image: img/criticality-480.webp
+  image_alt: Noisy trajectories in a bifurcating potential
   news: https://theconversation.com/crashes-blackouts-and-climate-tipping-points-how-can-we-tell-when-a-system-is-close-to-the-edge-236683
   video: https://www.youtube.com/watch?v=4_rIMEl-pcU
 - doi: 10.1109/embc53108.2024.10782631
